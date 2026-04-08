@@ -30,22 +30,42 @@ export const Calendar = () => {
   const [direction, setDirection] = useState(0); // 1 for right (next), -1 for left (prev)
   const [notes, setNotes] = useState('');
 
-  // Local storage setup for notes by month
-  const monthKey = format(currentMonth, 'yyyy-MM');
-  
+  // Local storage setup for notes based on current selection
+  const getNoteKey = () => {
+    if (startDate && endDate) {
+      return `calendar-notes-${format(startDate, 'yyyy-MM-dd')}-to-${format(endDate, 'yyyy-MM-dd')}`;
+    } else if (startDate) {
+      return `calendar-notes-${format(startDate, 'yyyy-MM-dd')}`;
+    } else {
+      return `calendar-notes-${format(currentMonth, 'yyyy-MM')}`;
+    }
+  };
+
+  const currentNoteKey = getNoteKey();
+
   useEffect(() => {
-    const savedNotes = localStorage.getItem(`calendar-notes-${monthKey}`);
+    const savedNotes = localStorage.getItem(currentNoteKey);
     if (savedNotes !== null) {
       setNotes(savedNotes);
     } else {
       setNotes('');
     }
-  }, [monthKey]);
+  }, [currentNoteKey]);
 
   const handleNotesChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     const newNotes = e.target.value;
     setNotes(newNotes);
-    localStorage.setItem(`calendar-notes-${monthKey}`, newNotes);
+    localStorage.setItem(currentNoteKey, newNotes);
+  };
+
+  const getNotesTitle = () => {
+    if (startDate && endDate) {
+      return `Notes for ${format(startDate, 'MMM d')} - ${format(endDate, 'MMM d, yyyy')}`;
+    } else if (startDate) {
+      return `Notes for ${format(startDate, 'MMMM d, yyyy')}`;
+    } else {
+      return `Memo for ${format(currentMonth, 'MMMM yyyy')}`;
+    }
   };
 
   const nextMonth = () => {
@@ -259,11 +279,11 @@ export const Calendar = () => {
         <div className={styles.notesSection}>
           <div className={styles.notesHeader}>
             <PenLine size={18} className={styles.notesIcon} />
-            <span>Memo for {format(currentMonth, 'MMMM')}</span>
+            <span>{getNotesTitle()}</span>
           </div>
           <textarea
             className={styles.notesTextarea}
-            placeholder={`Jot down goals, events, or thoughts for ${format(currentMonth, 'MMMM')}...`}
+            placeholder={`Jot down goals, events, or thoughts...`}
             value={notes}
             onChange={handleNotesChange}
           />
