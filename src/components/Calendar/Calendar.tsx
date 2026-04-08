@@ -18,6 +18,7 @@ import {
 } from 'date-fns';
 import { ChevronLeft, ChevronRight, PenLine } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import Image from 'next/image';
 import clsx from 'clsx';
 import styles from './Calendar.module.css';
 
@@ -214,9 +215,11 @@ export const Calendar = () => {
     <div className={styles.container}>
       {/* Hero Section */}
       <div className={styles.hero}>
-        <img
+        <Image
+          unoptimized
           src="/hero.png"
           alt="Serene Landscape"
+          fill
           className={styles.heroImage}
         />
         <div className={styles.heroOverlay}>
