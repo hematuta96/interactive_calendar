@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Interactive Calendar Component
 
-## Getting Started
+A highly interactive, responsive, and beautifully designed Calendar Component for a Frontend Engineering Challenge.
 
-First, run the development server:
+## Core Features
+1. **Wall Calendar Aesthetic**: Features a prominent hero image on desktop (side-by-side) and top on mobile, establishing a premium visual hierarchy.
+2. **Day Range Selector**: Click intuitive start and end dates to highlight a range smoothly using modern visual states.
+3. **Integrated Notes Section**: A synced `localStorage` text area to jot down monthly memos. When toggling between months, notes automatically save and retrieve.
+4. **Responsive Design**: Designed with modern flex/grid and pure CSS modules.
+5. **Smooth Animations**: Uses `framer-motion` for buttery smooth spring transitions when flipping between months.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Technology Stack
+- **Framework**: Next.js 14+ (App Router)
+- **Component**: React Functional Components with `use client`
+- **Styling**: Standard CSS Modules & CSS Variables for a clean, zero-dependency aesthetic workflow
+- **Date Utility**: `date-fns` for rigorous semantic date computations
+- **Icons**: `lucide-react`
+- **Animations**: `framer-motion`
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Running Locally
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+2. Start the development server:
+   ```bash
+   npm run dev
+   ```
 
-## Learn More
+3. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-To learn more about Next.js, take a look at the following resources:
+## Submission Guidelines
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- All required core aesthetics and features have been integrated into `src/components/Calendar`.
+- A video presentation has been recorded demonstrating range selection, responsiveness, and notes syncing.

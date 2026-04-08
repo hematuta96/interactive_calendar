@@ -1,0 +1,247 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.1), 0 10px 20px -5px rgba(0, 0, 0, 0.04);
+  max-width: 1000px;
+  width: 100%;
+  margin: 0 auto;
+  border: 1px solid var(--border);
+}
+
+@media (min-width: 768px) {
+  .container {
+    flex-direction: row;
+    height: 600px;
+  }
+}
+
+.hero {
+  position: relative;
+  flex: 1;
+  min-height: 250px;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    flex: 1.2;
+    min-height: auto;
+  }
+}
+
+.heroImage {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  transition: transform 10s ease;
+}
+
+.hero:hover .heroImage {
+  transform: scale(1.05);
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 60%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 32px;
+  color: white;
+}
+
+.heroOverlay h1 {
+  font-size: 2.5rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.heroOverlay p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+.calendarSection {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+  background: var(--background);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.monthYear {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.navButtons {
+  display: flex;
+  gap: 8px;
+}
+
+.navButton {
+  background: var(--muted);
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--foreground);
+  transition: all 0.2s;
+}
+
+.navButton:hover {
+  background: var(--border);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: 24px;
+}
+
+.dayOfWeek {
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.dayCell {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  position: relative;
+  user-select: none;
+}
+
+.dayCell span {
+  z-index: 2;
+}
+
+.dayCell:hover:not(.empty):not(.selected):not(.inRange) {
+  background: var(--muted);
+}
+
+.empty {
+  cursor: default;
+}
+
+.today::after {
+  content: '';
+  position: absolute;
+  bottom: 15%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--primary);
+  z-index: 2;
+}
+
+.selected {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 600;
+}
+
+.selected.today::after {
+  background: var(--primary-foreground);
+}
+
+.inRange {
+  background: var(--accent);
+  color: var(--accent-foreground);
+  border-radius: 0;
+}
+
+/* Connect the range visually */
+.rangeStart {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  background: var(--primary);
+}
+
+.rangeEnd {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  background: var(--primary);
+}
+
+.rangeStart.rangeEnd {
+  border-radius: 50%;
+}
+
+.notesSection {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.notesHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.notesIcon {
+  color: var(--primary);
+}
+
+.notesTextarea {
+  width: 100%;
+  flex: 1;
+  min-height: 100px;
+  padding: 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--foreground);
+  font-family: inherit;
+  font-size: 0.95rem;
+  resize: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.notesTextarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.notesTextarea::placeholder {
+  color: var(--muted-foreground);
+}
+
+.flipContainer {
+  position: relative;
+  width: 100%;
+}
