@@ -1,8 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  output: "export",
-  basePath: '/interactive_calendar',
+  // Let Vercel handle output natively.
   images: {
     unoptimized: true
   }
