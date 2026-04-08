@@ -29,6 +29,7 @@ export const Calendar = () => {
   const [hoverDate, setHoverDate] = useState<Date | null>(null);
   const [direction, setDirection] = useState(0); // 1 for right (next), -1 for left (prev)
   const [notes, setNotes] = useState('');
+  const [datesWithNotes, setDatesWithNotes] = useState<Set<string>>(new Set());
 
   // Local storage setup for notes based on current selection
   const getNoteKey = () => {
@@ -43,6 +44,26 @@ export const Calendar = () => {
 
   const currentNoteKey = getNoteKey();
 
+  const refreshDots = () => {
+    if (typeof window === 'undefined') return;
+    const newDatesWithNotes = new Set<string>();
+    
+    // Check local storage for any keys that have typical notes format
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (key && key.startsWith('calendar-notes-')) {
+        const val = localStorage.getItem(key);
+        if (val && val.trim() !== '') {
+          // If the key is specifically for a single day, or ranges etc.
+          // For simplicity, we just add the exact key to the set, 
+          // and we can match by the same constructed key in the cell logic.
+          newDatesWithNotes.add(key);
+        }
+      }
+    }
+    setDatesWithNotes(newDatesWithNotes);
+  };
+
   useEffect(() => {
     const savedNotes = localStorage.getItem(currentNoteKey);
     if (savedNotes !== null) {
@@ -56,12 +77,18 @@ export const Calendar = () => {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setNotes('');
     }
+    
+    // Refresh the dots whenever month or selection changes
+    refreshDots();
   }, [currentNoteKey]);
 
   const handleNotesChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
-    const newNotes = e.target.value;
-    setNotes(newNotes);
-    localStorage.setItem(currentNoteKey, newNotes);
+    setNotes(e.target.value);
+  };
+
+  const handleSaveNotes = () => {
+    localStorage.setItem(currentNoteKey, notes);
+    refreshDots();
   };
 
   const getNotesTitle = () => {
@@ -185,6 +212,11 @@ export const Calendar = () => {
         const isTodayDay = isSameDay(day, new Date());
         const isCurrentMonthDay = isSameMonth(day, monthStart);
 
+        // Check if this cell represents a selection/range that has a note
+        // For simplicity, we track if the direct key for this single day has a note.
+        const singleDayKey = `calendar-notes-${format(day, 'yyyy-MM-dd')}`;
+        const hasNote = datesWithNotes.has(singleDayKey);
+
         days.push(
           <div
             className={clsx(
@@ -202,6 +234,7 @@ export const Calendar = () => {
             onMouseLeave={() => isCurrentMonthDay ? setHoverDate(null) : null}
           >
             <span>{isCurrentMonthDay ? formattedDate : ''}</span>
+            {isCurrentMonthDay && hasNote && <div className={styles.noteDot}></div>}
           </div>
         );
         day = addDays(day, 1);
@@ -289,10 +322,13 @@ export const Calendar = () => {
           </div>
           <textarea
             className={styles.notesTextarea}
-            placeholder={`Jot down goals, events, or thoughts...`}
+            placeholder="Write your thoughts and tasks..."
             value={notes}
             onChange={handleNotesChange}
           />
+          <button className={styles.saveButton} onClick={handleSaveNotes}>
+            Save
+          </button>
         </div>
       </div>
     </div>

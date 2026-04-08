@@ -154,7 +154,7 @@
 .today::after {
   content: '';
   position: absolute;
-  bottom: 15%;
+  bottom: 8%;
   width: 4px;
   height: 4px;
   border-radius: 50%;
@@ -244,4 +244,39 @@
 .flipContainer {
   position: relative;
   width: 100%;
+}
+
+.noteDot {
+  position: absolute;
+  bottom: 20%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--primary);  /* use primary color for the dot */
+  z-index: 2;
+}
+
+.selected .noteDot, .inRange .noteDot, .rangeStart .noteDot, .rangeEnd .noteDot {
+  background: var(--primary-foreground);
+}
+
+.saveButton {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border: none;
+  border-radius: var(--radius);
+  padding: 8px 24px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  align-self: flex-end;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+.saveButton:hover {
+  opacity: 0.9;
+}
+
+.saveButton:active {
+  transform: scale(0.98);
 }
